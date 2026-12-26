@@ -3,10 +3,11 @@ on: [push, workflow_dispatch]
 jobs:
   apk:
     runs-on: ubuntu-latest
+    env:
+      GIT_DEFAULT_HASH: sha256
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Checkout repository
+        run: git clone --depth 1 "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" .
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
